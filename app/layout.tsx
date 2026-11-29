@@ -1,12 +1,29 @@
 import type { Metadata } from "next"
-import { Familjen_Grotesk } from "next/font/google"
+import localFont from "next/font/local"
 import "./globals.css"
 
-const familjenGrotesk = Familjen_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Familjen Grotesk — local variable font
+const familjenGrotesk = localFont({
+  src: "../public/fonts/FamiljenGrotesk-Variable.woff2",
   variable: "--font-familjen",
   display: "swap",
+  weight: "400 700",
+})
+
+// Chillax — Fontshare variable
+const chillax = localFont({
+  src: "../public/fonts/Chillax-Variable.woff2",
+  variable: "--font-chillax",
+  display: "swap",
+  weight: "200 700",
+})
+
+// Bespoke Stencil — Fontshare variable
+const bespokeStencil = localFont({
+  src: "../public/fonts/BespokeStencil-Variable.woff2",
+  variable: "--font-bespoke",
+  display: "swap",
+  weight: "300 800",
 })
 
 export const metadata: Metadata = {
@@ -28,7 +45,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="pt-BR" className={familjenGrotesk.variable}>
+    <html
+      lang="pt-BR"
+      className={`${familjenGrotesk.variable} ${chillax.variable} ${bespokeStencil.variable}`}
+    >
       <body className="bg-[#101319] text-white antialiased">
         {children}
       </body>

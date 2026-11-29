@@ -1,9 +1,21 @@
-@import url("https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap");
-
-/* Fontshare fallback - se os arquivos locais não existirem */
-@import url("https://api.fontshare.com/v2/css?f[]=chillax@400,500,600,700&f[]=bespoke-stencil@400,500,700&display=swap");
-
 @import "tailwindcss";
+
+/* ─── Fontes locais (Fontshare) ──────────────────────────── */
+@font-face {
+  font-family: "Chillax";
+  src: url("/fonts/Chillax-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bespoke Stencil";
+  src: url("/fonts/BespokeStencil-Variable.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* ─── BMS Design Tokens ─────────────────────────────────── */
 :root {
@@ -22,7 +34,7 @@
   --font-accent:  "Bespoke Stencil", serif;
 }
 
-/* ─── Tailwind theme extension via CSS ───────────────────── */
+/* ─── Tailwind theme extension ───────────────────────────── */
 @theme {
   --color-bms-red:       #FD0002;
   --color-bms-red-hover: #B30715;
