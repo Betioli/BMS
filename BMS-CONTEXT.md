@@ -54,8 +54,11 @@
 | **Familjen Grotesk** | `<h2>` — títulos de seção |
 | **Bespoke Stencil** | Textos-chave de destaque (h3, p ou a de impacto nas seções) |
 
-Todas as fontes devem ser carregadas via Google Fonts ou equivalente.
-Não substituir por fontes padrão do sistema.
+Origem das fontes:
+- **Familjen Grotesk:** Google Fonts (`next/font/google`).
+- **Chillax e Bespoke Stencil:** Fontshare (não estão no Google Fonts). Baixar os arquivos `.woff2` e carregar com `next/font/local` a partir de `/public/fonts`; alternativa: CSS da API da Fontshare.
+
+Não substituir por fontes padrão do sistema. Conferir os pesos disponíveis de cada fonte antes de usar.
 
 ---
 
@@ -114,16 +117,22 @@ A landing page é uma única página com âncoras. Ordem das seções:
   - Cores: `bg-black/40`, `backdrop-blur-xl`, `border-white/10`
 - **Botão CTA principal:** `ScrambleLinkButton`
   - Texto: "Falar com a BMS"
-  - `hoverColor`: `#FD0002`
+  - Visual: fundo sólido `#FD0002`, texto branco, hover `#B30715`
+  - `hoverColor` do componente: `#FFFFFF` (com `#FD0002` o texto some no fundo vermelho)
+  - Remover os tamanhos de fonte em `vw` do componente (usar `text-sm md:text-base`)
+  - Sem gradiente animado e sem shimmer: efeito sutil, só o scramble no hover
   - `showArrow`: true
   - Vai abrir WhatsApp com mensagem pré-preenchida
 - **Vídeo de fundo:** full-screen, `opacity-100`, overlay `bg-black/10`
 - **Headline:**
   - Fonte: Familjen Grotesk (bold)
   - Texto: "Meu trabalho é muito simples, fazer com que seus clientes te achem."
+  - Destaque: "te achem." em Bespoke Stencil, cor `#FD0002`
+- **Pill de posicionamento (acima da headline):** "Gestor de tráfego especializado em negócios locais"
+- **Prova social:** removida (ainda não há números reais)
 - **Subheadline:**
   - Fonte: Chillax
-  - Texto: a definir (manter genérico sobre gestão de tráfego local)
+  - Texto: "Google Meu Negócio, site e anúncios no Google e no Instagram para o seu negócio aparecer na hora em que o cliente procura."
 - **Marquee inferior:**
   - Label: "FERRAMENTAS QUE USAMOS"
   - Logos (texto com ícone): Meta Ads, Google Ads, Google Analytics, WhatsApp Business, GTM, VS Code, Google Antigravity, Make, Google Search Console, GitHub, Vercel
@@ -136,8 +145,7 @@ https://wa.me/5516981005730?text=Olá%2C%20vim%20pelo%20site%20e%20quero%20saber
 
 ### Paleta aplicada à Hero
 - Substituir qualquer laranja/roxo do template original pela paleta BMS
-- Gradiente do botão primário: `#FD0002` → `#B30715` → `#FD0002`
-- Shimmer: manter animação, trocar cor para vermelho
+- Botão primário sem gradiente animado e sem shimmer (decisão do usuário: efeito sutil, só no hover)
 
 ---
 
@@ -375,3 +383,11 @@ https://wa.me/5516981005730?text=Olá%2C%20vim%20pelo%20site%20e%20quero%20saber
 10. **Testar responsividade** em mobile antes de considerar a seção concluída.
 11. **Consultar `components.json`** antes de criar qualquer componente novo.
 12. **Atualizar o URL do schema** se o domínio de produção mudar.
+
+---
+
+## 16. Skills instaladas no ambiente
+
+- `web-design-guidelines`: usar só na revisão final (acessibilidade, UX e boas práticas).
+- `awesome-design-catalog`: não usar. A direção visual já está definida neste documento.
+- `design-taste-frontend`: não usar. Ela trata o site como serviço e proíbe fundo escuro, vídeo e efeitos no hero e contatos reais, o que conflita com as decisões do projeto.
