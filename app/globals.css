@@ -1,0 +1,98 @@
+@import url("https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap");
+
+/* Fontshare fallback - se os arquivos locais não existirem */
+@import url("https://api.fontshare.com/v2/css?f[]=chillax@400,500,600,700&f[]=bespoke-stencil@400,500,700&display=swap");
+
+@import "tailwindcss";
+
+/* ─── BMS Design Tokens ─────────────────────────────────── */
+:root {
+  /* Paleta */
+  --color-bms-red:       #FD0002;
+  --color-bms-red-hover: #B30715;
+  --color-bms-dark-red:  #4C0B14;
+  --color-bms-bg:        #101319;
+  --color-bms-surface:   #1E242D;
+  --color-bms-border:    #474F61;
+  --color-bms-muted:     #7A8CA9;
+
+  /* Tipografia */
+  --font-body:    "Chillax", system-ui, sans-serif;
+  --font-heading: "Familjen Grotesk", system-ui, sans-serif;
+  --font-accent:  "Bespoke Stencil", serif;
+}
+
+/* ─── Tailwind theme extension via CSS ───────────────────── */
+@theme {
+  --color-bms-red:       #FD0002;
+  --color-bms-red-hover: #B30715;
+  --color-bms-dark-red:  #4C0B14;
+  --color-bms-bg:        #101319;
+  --color-bms-surface:   #1E242D;
+  --color-bms-border:    #474F61;
+  --color-bms-muted:     #7A8CA9;
+
+  --font-body:    "Chillax", system-ui, sans-serif;
+  --font-heading: "Familjen Grotesk", system-ui, sans-serif;
+  --font-accent:  "Bespoke Stencil", serif;
+}
+
+/* ─── Base rules ─────────────────────────────────────────── */
+html {
+  background-color: #101319;
+  color: white;
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: #101319;
+  color: white;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+p,
+a {
+  font-family: var(--font-body);
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+}
+
+.font-accent {
+  font-family: var(--font-accent);
+}
+
+/* ─── Marquee keyframe ───────────────────────────────────── */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 40s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
