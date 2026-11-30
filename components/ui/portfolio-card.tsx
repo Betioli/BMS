@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useEffect, useRef } from "react"
+import React, { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { ExternalLink, MessageCircle } from "lucide-react"
 import { WHATSAPP_URL } from "@/lib/constants"
@@ -15,28 +15,33 @@ export type Project = {
 interface PortfolioCardProps {
   project: Project
   className?: string
+  imageSizes?: string
 }
 
-export function PortfolioCard({ project, className = "" }: PortfolioCardProps) {
+const DEFAULT_IMAGE_SIZES =
+  "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+
+export function PortfolioCard({
+  project,
+  className = "",
+  imageSizes = DEFAULT_IMAGE_SIZES,
+}: PortfolioCardProps) {
   const cardRef = useRef<HTMLAnchorElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
+  const [failedSrc, setFailedSrc] = useState<string | null>(null)
 
-  /* ── Glow effect: track pointer globally ── */
+  /* ── Glow effect: track pointer relative to card so transforms never offset it ── */
   useEffect(() => {
     const syncPointer = (event: PointerEvent) => {
-      const { clientX: x, clientY: y } = event
-      if (cardRef.current) {
-        cardRef.current.style.setProperty("--x", x.toFixed(2))
-        cardRef.current.style.setProperty(
-          "--xp",
-          (x / window.innerWidth).toFixed(2)
-        )
-        cardRef.current.style.setProperty("--y", y.toFixed(2))
-        cardRef.current.style.setProperty(
-          "--yp",
-          (y / window.innerHeight).toFixed(2)
-        )
-      }
+      const card = cardRef.current
+      if (!card) return
+      const rect = card.getBoundingClientRect()
+      const x = event.clientX - rect.left
+      const y = event.clientY - rect.top
+      card.style.setProperty("--x", x.toFixed(2))
+      card.style.setProperty("--xp", (event.clientX / window.innerWidth).toFixed(2))
+      card.style.setProperty("--y", y.toFixed(2))
+      card.style.setProperty("--yp", (event.clientY / window.innerHeight).toFixed(2))
     }
 
     document.addEventListener("pointermove", syncPointer)
@@ -46,9 +51,10 @@ export function PortfolioCard({ project, className = "" }: PortfolioCardProps) {
   const href = project.url ?? WHATSAPP_URL
   const isExternal = !!project.url
   const Icon = isExternal ? ExternalLink : MessageCircle
+  const showPlaceholder = !project.image || failedSrc === project.image
 
-  /* Glow CSS vars */
-  const base = 0     // red hue
+  /* Glow CSS vars (fixed "red": base 0, spread 200 from esqueleto.md) */
+  const base = 0
   const spread = 200
 
   const glowStyle: React.CSSProperties & Record<string, string | number> = {
@@ -65,8 +71,8 @@ export function PortfolioCard({ project, className = "" }: PortfolioCardProps) {
     "--hue": "calc(var(--base) + (var(--xp, 0) * var(--spread, 0)))",
     backgroundImage: `radial-gradient(
       var(--spotlight-size) var(--spotlight-size) at
-      calc(var(--x, 0) * 1px)
-      calc(var(--y, 0) * 1px),
+      calc(var(--x, -9999) * 1px)
+      calc(var(--y, -9999) * 1px),
       hsl(
         var(--hue, 0)
         calc(var(--saturation, 100) * 1%)
@@ -79,9 +85,8 @@ export function PortfolioCard({ project, className = "" }: PortfolioCardProps) {
     backgroundSize:
       "calc(100% + (2 * var(--border-size))) calc(100% + (2 * var(--border-size)))",
     backgroundPosition: "50% 50%",
-    backgroundAttachment: "fixed",
     border: "var(--border-size) solid var(--backup-border)",
-    touchAction: "none",
+    touchAction: "pan-y",
   }
 
   return (
@@ -96,10 +101,11 @@ export function PortfolioCard({ project, className = "" }: PortfolioCardProps) {
         aria-label={`${project.name} — ${project.segment}${isExternal ? " (abre em nova aba)" : " (WhatsApp)"}`}
         style={glowStyle}
         className={`
-          group relative grid grid-rows-[1fr_auto] overflow-hidden rounded-2xl
+          group relative grid grid-rows-[1fr_auto] rounded-2xl
           shadow-[0_1rem_2rem_-1rem_black] backdrop-blur-[5px]
           transition-transform duration-300 ease-out
           hover:-translate-y-1 focus-visible:-translate-y-1
+          motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0
           focus-visible:outline-2 focus-visible:outline-white/40
           ${className}
         `}
@@ -107,32 +113,47 @@ export function PortfolioCard({ project, className = "" }: PortfolioCardProps) {
         <div ref={innerRef} data-glow />
 
         {/* ── Image row ── */}
-        <div className="relative overflow-hidden rounded-xl">
-          <Image
-            src={project.image}
-            alt={`Screenshot do site ${project.name}`}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover object-top"
-            unoptimized={project.image.startsWith("http")}
-          />
+        <div className="relative overflow-hidden rounded-t-[14px] rounded-b-xl bg-[#1E242D]">
+          {showPlaceholder ? (
+            <div className="flex h-full w-full items-center justify-center rounded-xl bg-[#1E242D] p-6 text-center">
+              <span
+                className="text-lg font-semibold text-white md:text-xl"
+                style={{ fontFamily: "var(--font-familjen), var(--font-heading)" }}
+              >
+                {project.name}
+              </span>
+            </div>
+          ) : (
+            <Image
+              src={project.image}
+              alt={`Screenshot do site ${project.name} — ${project.segment}`}
+              fill
+              sizes={imageSizes}
+              className="rounded-xl object-cover object-top"
+              unoptimized={project.image.startsWith("http")}
+              onError={() => setFailedSrc(project.image)}
+            />
+          )}
         </div>
 
         {/* ── Footer row ── */}
-        <div
-          className="flex items-center justify-between gap-2 px-[14px] py-3"
-          style={{ background: "rgba(16,19,25,0.9)", backdropFilter: "blur(4px)" }}
-        >
+        <div className="flex items-center justify-between gap-2 rounded-b-[14px] bg-[#101319]/90 px-[14px] py-3 backdrop-blur-sm">
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-white font-heading leading-tight">
+            <h3
+              className="truncate text-sm font-semibold leading-tight text-white"
+              style={{ fontFamily: "var(--font-familjen), var(--font-heading)" }}
+            >
               {project.name}
-            </p>
-            <p className="truncate text-xs text-[#7A8CA9] font-body">
+            </h3>
+            <p
+              className="truncate text-xs text-[#7A8CA9]"
+              style={{ fontFamily: "var(--font-chillax), var(--font-body)" }}
+            >
               {project.segment}
             </p>
           </div>
           <Icon
-            className="h-4 w-4 shrink-0 text-white/40 transition-opacity duration-200 group-hover:opacity-100"
+            className="h-4 w-4 shrink-0 text-white opacity-40 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
             aria-hidden
           />
         </div>
@@ -151,7 +172,6 @@ const glowStyles = `
     inset: calc(var(--border-size) * -1);
     border: var(--border-size) solid transparent;
     border-radius: calc(var(--radius) * 1px);
-    background-attachment: fixed;
     background-size:
       calc(100% + (2 * var(--border-size)))
       calc(100% + (2 * var(--border-size)));
@@ -167,8 +187,8 @@ const glowStyles = `
     background-image: radial-gradient(
       calc(var(--spotlight-size) * 0.75)
       calc(var(--spotlight-size) * 0.75) at
-      calc(var(--x, 0) * 1px)
-      calc(var(--y, 0) * 1px),
+      calc(var(--x, -9999) * 1px)
+      calc(var(--y, -9999) * 1px),
       hsl(
         var(--hue, 0)
         calc(var(--saturation, 100) * 1%)
@@ -183,8 +203,8 @@ const glowStyles = `
     background-image: radial-gradient(
       calc(var(--spotlight-size) * 0.5)
       calc(var(--spotlight-size) * 0.5) at
-      calc(var(--x, 0) * 1px)
-      calc(var(--y, 0) * 1px),
+      calc(var(--x, -9999) * 1px)
+      calc(var(--y, -9999) * 1px),
       hsl(0 100% 100% / var(--border-light-opacity, 1)),
       transparent 100%
     );

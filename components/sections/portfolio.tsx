@@ -42,11 +42,13 @@ function FadeUpItem({
   children,
   delay,
   skip,
+  viewportAmount = 0.15,
   className,
 }: {
   children: React.ReactNode
   delay: number
   skip: boolean
+  viewportAmount?: number
   className?: string
 }) {
   if (skip) return <div className={className}>{children}</div>
@@ -55,7 +57,7 @@ function FadeUpItem({
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: viewportAmount }}
       transition={{
         delay,
         duration: 0.6,
@@ -78,18 +80,32 @@ export default function PortfolioSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* ── Header ── */}
-        <FadeUpItem delay={0} skip={!!prefersReduced} className="mb-12 text-center">
+        <FadeUpItem
+          delay={0}
+          skip={!!prefersReduced}
+          viewportAmount={0.3}
+          className="mb-12 text-center"
+        >
           {/* Pill label */}
           <div className="mb-4 inline-flex">
-            <span className="rounded-full border border-[#474F61]/40 bg-[#1E242D] px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-[#7A8CA9] font-body">
+            <span
+              className="rounded-full border border-[#474F61]/40 bg-[#1E242D] px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-[#7A8CA9]"
+              style={{ fontFamily: "var(--font-chillax), var(--font-body)" }}
+            >
               Trabalhos
             </span>
           </div>
 
-          <h2 className="text-3xl font-bold text-white md:text-5xl font-heading">
+          <h2
+            className="text-3xl font-bold text-white md:text-5xl"
+            style={{ fontFamily: "var(--font-familjen), var(--font-heading)" }}
+          >
             Sites que construímos
           </h2>
-          <p className="mt-4 text-base text-[#474F61] font-body">
+          <p
+            className="mt-4 text-base text-[#474F61]"
+            style={{ fontFamily: "var(--font-chillax), var(--font-body)" }}
+          >
             Cada projeto entregue com domínio, hospedagem e rastreamento configurados.
           </p>
         </FadeUpItem>
@@ -104,13 +120,18 @@ export default function PortfolioSection() {
                 key={project.name}
                 delay={index * 0.08}
                 skip={!!prefersReduced}
-                className={isFeatured ? "lg:col-span-2" : ""}
+                className={isFeatured ? "lg:col-span-2 lg:h-full" : ""}
               >
                 <PortfolioCard
                   project={project}
+                  imageSizes={
+                    isFeatured
+                      ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 66vw"
+                      : undefined
+                  }
                   className={
                     isFeatured
-                      ? "aspect-video w-full"
+                      ? "aspect-[3/4] w-full lg:aspect-video lg:h-full"
                       : "aspect-[3/4] w-full"
                   }
                 />
@@ -125,7 +146,10 @@ export default function PortfolioSection() {
           skip={!!prefersReduced}
           className="mt-14 flex flex-col items-center gap-4"
         >
-          <p className="text-sm text-[#474F61] font-body">
+          <p
+            className="text-sm text-[#474F61]"
+            style={{ fontFamily: "var(--font-chillax), var(--font-body)" }}
+          >
             Quer ver o seu negócio aqui?
           </p>
           <ScrambleLinkButton
