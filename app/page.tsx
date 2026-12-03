@@ -3,6 +3,7 @@ import Hero from "@/components/sections/hero"
 import PortfolioSection from "@/components/sections/portfolio"
 import TimelineSection from "@/components/sections/timeline"
 import ServicesSection from "@/components/sections/services"
+import AboutSection from "@/components/sections/about"
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <PortfolioSection />
       <TimelineSection />
       <ServicesSection />
+      <AboutSection />
     </main>
   )
 }

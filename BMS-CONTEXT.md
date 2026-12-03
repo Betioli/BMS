@@ -235,23 +235,31 @@ https://wa.me/5516981005730?text=Olá%2C%20vim%20pelo%20site%20e%20quero%20saber
 ### Conceito
 - Sátira bem-humorada de equipe
 - Usar o componente `DuotoneTeamRoster`
-- Paleta: customizar usando os valores da BMS (ver seção 2)
+- Paleta: customizar usando os valores da BMS (`glow` é a cor mais clara do campo)
   - `ground`: `#101319`
-  - `deep`: `#1E242D`
-  - `hot`: `#FD0002`
-  - `glow`: `#B30715`
-  - `ink`: `#7A8CA9`
-  - `shadow`: `#4C0B14`
-  - `highlight`: `#474F61`
+  - `deep`: `#4C0B14`
+  - `hot`: `#B30715`
+  - `glow`: `#FD0002`
+  - `ink`: `#FFFFFF`
+  - `shadow`: `#101319`
+  - `highlight`: `#7A8CA9`
+- Configuração do componente:
+  - `clickFollowsLink`: `false`
+  - `driftSeconds`: `14`
 
 ### Membros fictícios (sátira)
 | Nome | Cargo | Craft | Bio | Foto |
 |---|---|---|---|---|
-| William Betioli | Estrategista de tráfego | Estratégia | O responsável por tudo. Ou quase. | Foto com disfarce (a produzir) |
-| Café da Manhã | Diretor de Energia | Combustível | Presente em todas as reuniões. Nunca falta. | Placeholder de xícara |
-| [Nome do gato] | Secretária Executiva | Felino | Aprova ou reprova qualquer ideia com um olhar. | Foto do gato (a enviar) |
+| William Betioli | Estrategista de tráfego | Estratégia | O responsável por tudo. Ou quase. | `/about/william.jpg` (a produzir, com disfarce) |
+| Café da Manhã | Diretor de Energia | Combustível | Presente em todas as reuniões. Nunca falta. | `/about/cafe.jpg` (placeholder/monograma por enquanto) |
+| Secretária Executiva | Aprovação de ideias | Felino | Aprova ou reprova qualquer ideia com um olhar. | `/about/secretaria.jpg` (trocar pelo nome do gato quando enviado) |
 
-> Fotos reais: placeholder por enquanto. Substituir quando o usuário enviar.
+### Vaga aberta
+| Título | Craft | Nota | Marca | Link |
+|---|---|---|---|---|
+| Seu negócio | Vaga aberta | O próximo cliente da equipe | Você? | WhatsApp (`Falar no WhatsApp`) |
+
+> Fotos reais: placeholder (monograma do componente) por enquanto. Substituir quando o usuário enviar.
 
 ### Animação
 - Não usar `fadeInUp` simples
